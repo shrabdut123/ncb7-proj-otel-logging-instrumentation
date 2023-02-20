@@ -1,0 +1,37 @@
+# [START cloudbuild_yarn_node]
+steps:
+  # Install dependencies
+  - name: node
+    entrypoint: yarn
+    args: ["install"]
+  # Run custom commands
+  - name: node
+    entrypoint: yarn
+    args: ["run"]
+  # Build the container image
+  - name: "eu.gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "eu.gcr.io/ingka-native-ikealabs-dev/otel:$COMMIT_SHA",
+        ".",
+      ]
+  # Push the container image to Container Registry
+  - name: "eu.gcr.io/cloud-builders/docker"
+    args: ["push", "eu.gcr.io/ingka-native-ikealabs-dev/otel:$COMMIT_SHA"]
+  # Deploy container image to Cloud Run
+  - name: "eu.gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "ncb7_otel_logging"
+      - "--image"
+      - "eu.gcr.io/ingka-native-ikealabs-dev/otel:$COMMIT_SHA"
+      - "--region"
+      - "europe-west4"
+images:
+  - eu.gcr.io/ingka-native-ikealabs-dev/otel:$COMMIT_SHA"
+options:
+  logging: CLOUD_LOGGING_ONLY

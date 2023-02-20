@@ -1,5 +1,11 @@
 # Local .terraform directories
 **/.terraform/*
+node_modules
+*.log
+.cache
+dist
+.DS_Store
+.vscode
 
 # .tfstate files
 *.tfstate
