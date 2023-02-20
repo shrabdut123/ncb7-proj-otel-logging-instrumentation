@@ -6,8 +6,13 @@ const { projectId } = 'ingka-native-ikealabs-dev';
 const logging = new Logging({ projectId });
 import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
-
-const firestore = new Firestore()
+const {ErrorReporting} = require('@google-cloud/error-reporting');
+// Instantiates a client
+const errors = new ErrorReporting({
+  projectId: 'ingka-native-ikealabs-dev',
+  reportMode: 'always',
+  })
+  const firestore = new Firestore()
 // Selects the log to write to
 const log = logging.log('my-log');
 
@@ -23,6 +28,7 @@ const resolvers = {
                     message: `No matching documents found for ${args.id}`,
                     id:args.id,
                   });
+                  errors.report('Something broke!');
                   
                 return;
                 }
@@ -39,6 +45,8 @@ const resolvers = {
             Log.error({
                 message: `Error getting documentfor ${args.id}`,
             })
+            // Reports a simple error
+            errors.report('Something broke!');
              process.exit();
           }
           finally{
