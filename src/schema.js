@@ -1,6 +1,5 @@
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
-import users from '../data/users';
 import { Logging } from '@google-cloud/logging';
 const { projectId } = 'ingka-native-ikealabs-dev';
 const logging = new Logging({ projectId });
