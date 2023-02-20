@@ -9,10 +9,10 @@ steps:
     entrypoint: yarn
     args: ["run"]
   # Build the container image
-  - name: "eu.gcr.io/cloud-builders/docker"
+  - name: "gcr.io/cloud-builders/docker"
     args: ["build", "-t", "gcr.io/$PROJECT_ID/otel/$COMMIT_SHA", "."]
   # Push the container image to Container Registry
-  - name: "eu.gcr.io/cloud-builders/docker"
+  - name: "gcr.io/cloud-builders/docker"
     args: ["push", "gcr.io/$PROJECT_ID/otel/$COMMIT_SHA"]
   # Deploy container image to Cloud Run
   - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
