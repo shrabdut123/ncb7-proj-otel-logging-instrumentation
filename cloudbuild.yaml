@@ -8,24 +8,29 @@ steps:
   - name: node
     entrypoint: yarn
     args: ["run"]
-# [END cloudbuild_yarn_node]
- steps:
- # Build the container image
- - name: 'gcr.io/cloud-builders/docker'
-   args: ['build', '-t', 'gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA', '.']
- # Push the container image to Container Registry
- - name: 'gcr.io/cloud-builders/docker'
-   args: ['push', 'gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA']
- # Deploy container image to Cloud Run
- - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
-   entrypoint: gcloud
-   args:
-   - 'run'
-   - 'deploy'
-   - 'ncb7_otel_logging'
-   - '--image'
-   - 'gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA'
-   - '--region'
-   - 'europe-west4'
- images:
- - 'gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA'
+  # Build the container image
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA",
+        ".",
+      ]
+  # Push the container image to Container Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      ["push", "gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"]
+  # Deploy container image to Cloud Run
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "ncb7_otel_logging"
+      - "--image"
+      - "gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"
+      - "--region"
+      - "europe-west4"
+    images:
+      - "gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"
