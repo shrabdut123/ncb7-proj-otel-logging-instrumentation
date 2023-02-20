@@ -1,13 +1,5 @@
 # [START cloudbuild_yarn_node]
 steps:
-  # Install dependencies
-  - name: node
-    entrypoint: yarn
-    args: ["install"]
-  # Run custom commands
-  - name: node
-    entrypoint: yarn
-    args: ["run"]
   # Build the container image
   - name: "eu.gcr.io/cloud-builders/docker"
     args: ["build", "-t", "eu.gcr.io/$PROJECT_ID/otel:$SHORT_SHA", "."]
