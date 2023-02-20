@@ -10,7 +10,7 @@ provider "google" {
   zone    = "us-central1-c"
 }
 resource "google_cloud_run_service" "default" {
-  name     = "cloudrun-srv1"
+  name     = "ncb7-logging-otel"
   location = "us-central1"
   project = "ingka-native-ikealabs-dev"
 
