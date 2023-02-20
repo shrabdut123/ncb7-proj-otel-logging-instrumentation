@@ -14,7 +14,7 @@ steps:
       [
         "build",
         "-t",
-        "eu.gcr.io/$PROJECT_ID/app-sukar8:6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3",
+        "eu.gcr.io/$PROJECT_ID/app-sukar8/6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3",
         ".",
       ]
   # Push the container image to Container Registry
@@ -22,7 +22,7 @@ steps:
     args:
       [
         "push",
-        "eu.gcr.io/$PROJECT_ID/app-sukar8:6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3",
+        "eu.gcr.io/$PROJECT_ID/app-sukar8/6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3",
       ]
   # Deploy container image to Cloud Run
   - name: "eu.gcr.io/google.com/cloudsdktool/cloud-sdk"
@@ -32,10 +32,10 @@ steps:
       - "deploy"
       - "ncb7_otel_logging"
       - "--image"
-      - "eu.gcr.io/$PROJECT_ID/app-sukar8:6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3"
+      - "eu.gcr.io/$PROJECT_ID/app-sukar8/6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3"
       - "--region"
       - "europe-west4"
 images:
-  - eu.gcr.io/$PROJECT_ID/app-sukar8:6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3"
+  - eu.gcr.io/$PROJECT_ID/app-sukar8/6953d73cbcc3fe04518f2f223d4fc329b9d0c391b67fd642062dbdc76843b8d3"
 options:
   logging: CLOUD_LOGGING_ONLY
