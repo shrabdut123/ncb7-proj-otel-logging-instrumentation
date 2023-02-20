@@ -32,4 +32,4 @@ steps:
       - "gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"
       - "--region"
       - "europe-west4"
-  images: - gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"
+images: - gcr.io/ingka-native-ikealabs-dev/ncb7_otel_logging:$COMMIT_SHA"
