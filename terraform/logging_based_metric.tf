@@ -1,0 +1,26 @@
+resource "google_logging_metric" "logging_metric" {
+  name   = "my-age/metric"
+  filter = "resource.type=cloud_run_revision AND resource.labels.project_id=ingka-native-ikealabs-dev"
+  metric_descriptor {
+    metric_kind = "DELTA"
+    value_type  = "INT64"
+    unit        = "1"
+    labels {
+      key         = "age"
+      value_type  = "INT64"
+      description = "age of the user"
+    }
+    display_name = "User age metric"
+  }
+  label_extractors = {
+    "age"  = "EXTRACT(jsonPayload.message)"
+  }
+}
+resource "google_logging_metric" "error_metric" {
+  name   = "my-error/metric"
+  filter = "resource.type=cloud_run_revision AND severity>=ERROR"
+  metric_descriptor {
+    metric_kind = "DELTA"
+    value_type  = "INT64"
+  }
+}
