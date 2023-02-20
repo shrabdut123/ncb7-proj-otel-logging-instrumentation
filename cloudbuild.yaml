@@ -1,6 +1,6 @@
 # [START cloudbuild_yarn_node]
 steps:
-# Install dependencies
+# Install node dependencies
 - name: node
   entrypoint: npm
   args: ['install']
