@@ -3,5 +3,5 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --force
 COPY . .
-EXPOSE 8080
+EXPOSE 5000
 CMD yarn start
