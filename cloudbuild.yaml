@@ -21,6 +21,7 @@ steps:
       - 'gcr.io/$PROJECT_ID/otel:$SHORT_SHA'
       - '--region'
       - 'europe-north1'
+      - '--allow-unauthenticated'
 images:
   - gcr.io/$PROJECT_ID/otel:$SHORT_SHA
 options:
