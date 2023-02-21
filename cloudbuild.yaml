@@ -20,7 +20,7 @@ steps:
       - '--image'
       - 'gcr.io/$PROJECT_ID/otel:$SHORT_SHA'
       - '--region'
-      - 'europe-west4'
+      - 'europe-north1'
 images:
   - gcr.io/$PROJECT_ID/otel:$SHORT_SHA
 options:
