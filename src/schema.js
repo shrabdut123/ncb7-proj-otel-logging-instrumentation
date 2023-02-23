@@ -1,27 +1,52 @@
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
-import { Logging } from '@google-cloud/logging';
-const { projectId } = 'ingka-native-ikealabs-dev';
-const logging = new Logging({ projectId });
 import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 const {ErrorReporting} = require('@google-cloud/error-reporting');
-const { trace } = require('@opentelemetry/api');
-const { Resource } = require('@opentelemetry/resources');
-const { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventions');
-const { BasicTracerProvider, ConsoleSpanExporter, SimpleSpanProcessor } = require('@opentelemetry/sdk-trace-base');
+const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
 
-const tracer = trace.getTracer('basic-tracer-node');
+const {
+	BasicTracerProvider,
+	SimpleSpanProcessor,
+} = require("@opentelemetry/tracing");
+const { CollectorTraceExporter } = require("@opentelemetry/exporter-collector");
+const { Resource } = require("@opentelemetry/resources");
+const {
+	SemanticResourceAttributes,
+} = require("@opentelemetry/semantic-conventions");
 
+const opentelemetry = require("@opentelemetry/sdk-node");
+const {
+	getNodeAutoInstrumentations,
+} = require("@opentelemetry/auto-instrumentations-node");
+const exporter = new CollectorTraceExporter({});
 
+const provider = new BasicTracerProvider({
+	resource: new Resource({
+		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service",
+	}),
+});
+provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
+// Uncomment to see spans inside console
+// provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
+provider.register();
+const sdk = new opentelemetry.NodeSDK({
+	traceExporter: new opentelemetry.tracing.ConsoleSpanExporter(),
+	instrumentations: [getNodeAutoInstrumentations()],
+});
+
+sdk
+	.start()
+	.then(() => {
+		console.log("Tracing initialized");
+	})
+	.catch((error) => console.log("Error initializing tracing", error));
 // Instantiates a client
 const errors = new ErrorReporting({
   projectId: 'ingka-native-ikealabs-dev',
   reportMode: 'always',
   })
   const firestore = new Firestore()
-// Selects the log to write to
-const log = logging.log('my-log');
 
 const resolvers = {
     Query: {
@@ -29,14 +54,11 @@ const resolvers = {
          
            try {
              // Create a span. A span must be closed.
-          const startingSpan = tracer.startSpan('main');
 
           const sampleDataRef = firestore.collection('sampleData');
 
-          const childSpan = tracer.startSpan('inside queryCall');
 
           const snapshot = await sampleDataRef.where('id', '==', args.id).get();
-          childSpan.end();
          
             if (snapshot.empty) {
                 console.log('No matching documents.');
@@ -55,7 +77,6 @@ const resolvers = {
                 message: myuser.age,
                 name: myuser.name
               });
-              startingSpan.end();
             return myuser;
           } catch (error) {
             console.error('error getting document', error);
