@@ -4,6 +4,7 @@ import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 const {ErrorReporting} = require('@google-cloud/error-reporting');
 const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
+const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
 
 const {
 	BasicTracerProvider,
