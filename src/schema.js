@@ -1,51 +1,11 @@
 'use strict';
-
+require('../tracer')
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
 import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 const {ErrorReporting} = require('@google-cloud/error-reporting');
-const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
-const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
 
-const {
-	BasicTracerProvider,
-	SimpleSpanProcessor,
-} = require("@opentelemetry/tracing");
-const { Resource } = require("@opentelemetry/resources");
-const {
-	SemanticResourceAttributes,
-} = require("@opentelemetry/semantic-conventions");
-
-const opentelemetry = require("@opentelemetry/sdk-node");
-const {
-	getNodeAutoInstrumentations,
-} = require("@opentelemetry/auto-instrumentations-node");
-
-const provider = new BasicTracerProvider({
-	resource: new Resource({
-		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service",
-	}),
-});
-const exporter = new OTLPTraceExporter();
-
-provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
-//const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
-
-// Uncomment to see spans inside console
-// provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
-provider.register();
-const sdk = new opentelemetry.NodeSDK({
-	traceExporter: exporter,
-	instrumentations: [getNodeAutoInstrumentations()],
-});
-
-sdk
-	.start()
-	.then(() => {
-		console.log("Tracing initialized");
-	})
-	.catch((error) => console.log("Error initializing tracing", error));
 // Instantiates a client
 const errors = new ErrorReporting({
   projectId: 'ingka-native-ikealabs-dev',
