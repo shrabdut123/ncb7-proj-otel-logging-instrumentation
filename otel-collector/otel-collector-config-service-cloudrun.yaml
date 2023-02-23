@@ -18,6 +18,11 @@ exporters:
   googlecloud:
     project: ${GCP_PROJECT}
 
+  otlphttp:
+    endpoint: ${XML_OTEL_COLLECTOR_URL}
+    headers:
+      "Authorization": "Basic bzExeTRldmVyOm8xMXk0ZXZlcg=="
+
   sapm:
     access_token_passthrough: true
     endpoint: "https://ingest.eu0.signalfx.com/v2/trace"
@@ -55,4 +60,4 @@ service:
     traces:
       receivers: [otlp]
       processors: [memory_limiter, resource, batch]
-      exporters: [logging, googlecloud, sapm]
+      exporters: [logging, googlecloud, otlphttp, sapm]

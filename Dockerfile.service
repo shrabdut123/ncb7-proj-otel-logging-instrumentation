@@ -9,8 +9,7 @@ RUN chmod +x /usr/bin/otelcol-contrib
 COPY ./src/otel-collector-agent-service.yaml /etc/otel-collector/config.yaml
 COPY . .
 
-ARG XML_SERVICE_URL
-ENV XML_SERVICE_URL=$XML_SERVICE_URL
+
 ARG SFX_INGEST_TOKEN
 ARG SFX_INGEST_TOKEN=$SFX_INGEST_TOKEN
 ARG GCP_PROJECT

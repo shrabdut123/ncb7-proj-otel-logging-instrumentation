@@ -30,7 +30,7 @@ steps:
       - '--allow-unauthenticated'
       - '--update-secrets=SFX_INGEST_TOKEN=SFX_INGEST_TOKEN:latest'
       - '--update-env-vars'
-      - 'GCP_PROJECT=$PROJECT_ID'
+      - 'GCP_PROJECT=$PROJECT_ID, XML_OTEL_COLLECTOR_URL=https://otel-collector.itoi.dev'
       - '--port'
       - '4318'
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
@@ -44,6 +44,8 @@ steps:
       - '--region'
       - 'europe-north1'
       - '--allow-unauthenticated'
+      - '--update-env-vars'
+      - 'JSON_OTEL_COLLECTOR_URL=https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app,GCP_USER=shrabani.dutta1@ingka.ikea.com'
 images:
   - gcr.io/$PROJECT_ID/otel:$SHORT_SHA
   - gcr.io/$PROJECT_ID/otel-collector:$SHORT_SHA
