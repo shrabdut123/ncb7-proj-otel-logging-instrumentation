@@ -19,7 +19,9 @@ const opentelemetry = require("@opentelemetry/sdk-node");
 const {
 	getNodeAutoInstrumentations,
 } = require("@opentelemetry/auto-instrumentations-node");
-const exporter = new CollectorTraceExporter({});
+const exporter = new OTLPTraceExporter({
+  url: "https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app/v1/traces"
+});
 
 const provider = new BasicTracerProvider({
 	resource: new Resource({
