@@ -1,8 +1,11 @@
+'use strict';
+
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
 import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 const {ErrorReporting} = require('@google-cloud/error-reporting');
+const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
 const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
 
 const {
@@ -18,21 +21,22 @@ const opentelemetry = require("@opentelemetry/sdk-node");
 const {
 	getNodeAutoInstrumentations,
 } = require("@opentelemetry/auto-instrumentations-node");
-const exporter = new OTLPTraceExporter({
-  url: "https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app/v1/traces"
-});
 
 const provider = new BasicTracerProvider({
 	resource: new Resource({
 		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service",
 	}),
 });
+const exporter = new OTLPTraceExporter();
+
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
+//const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
+
 // Uncomment to see spans inside console
 // provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 provider.register();
 const sdk = new opentelemetry.NodeSDK({
-	traceExporter: new opentelemetry.tracing.ConsoleSpanExporter(),
+	traceExporter: exporter,
 	instrumentations: [getNodeAutoInstrumentations()],
 });
 

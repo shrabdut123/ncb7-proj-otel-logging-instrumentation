@@ -14,7 +14,7 @@ exporters:
     sampling_thereafter: 200
 
   otlphttp:
-    endpoint: 'https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app'
+    endpoint: ${JSON_OTEL_COLLECTOR_URL}
     headers:
       "Authorization": "Basic bzExeTRldmVyOm8xMXk0ZXZlcg=="
 
