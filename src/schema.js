@@ -3,14 +3,12 @@ import typeDefs from './types.graphql';
 import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 const {ErrorReporting} = require('@google-cloud/error-reporting');
-const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
 const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
 
 const {
 	BasicTracerProvider,
 	SimpleSpanProcessor,
 } = require("@opentelemetry/tracing");
-const { CollectorTraceExporter } = require("@opentelemetry/exporter-collector");
 const { Resource } = require("@opentelemetry/resources");
 const {
 	SemanticResourceAttributes,
