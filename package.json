@@ -12,12 +12,19 @@
   "dependencies": {
     "@google-cloud/error-reporting": "^3.0.5",
     "@google-cloud/logging": "^10.4.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.36.3",
+    "@opentelemetry/sdk-node": "^0.35.1",
     "apollo-server-express": "^1.1.2",
     "body-parser": "^1.18.1",
     "express": "^4.15.4",
     "firebase-admin": "^10.3.0",
     "graphql": "^0.11.3",
-    "graphql-tools": "^1.2.2"
+    "graphql-tools": "^1.2.2",
+    "@opentelemetry/api": "^1.0.2",
+    "@opentelemetry/exporter-jaeger": "0.25.0",
+    "@opentelemetry/resources": "0.25.0",
+    "@opentelemetry/semantic-conventions": "0.25.0",
+    "@opentelemetry/sdk-trace-base": "0.25.0"
   },
   "devDependencies": {
     "babel-cli": "^6.26.0",
