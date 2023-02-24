@@ -1,12 +1,8 @@
 ---
 receivers:
-
   otlp:
     protocols:
-      grpc:
       http:
-        auth:
-          authenticator: basicauth
 
 exporters:
  
