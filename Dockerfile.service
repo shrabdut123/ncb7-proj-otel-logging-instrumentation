@@ -11,9 +11,8 @@ RUN npm install --force
 COPY --from=otelcol /otelcol-contrib /usr/bin/otelcol-contrib
 RUN chmod +x /usr/bin/otelcol-contrib
 COPY ./src/otel-collector-agent-service.yaml /etc/otel-collector/config.yaml
+COPY . .
 
-# copy application files
-COPY ./src/app.js .
 COPY ./src/start-appservice.sh .
 RUN chmod +x start-appservice.sh
 

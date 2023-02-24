@@ -1,10 +1,11 @@
 "use strict";
 
 const {
-	BasicTracerProvider,
 	SimpleSpanProcessor,
 } = require("@opentelemetry/tracing");
-const { CollectorTraceExporter } = require("@opentelemetry/exporter-collector");
+const { NodeTracerProvider } = require("@opentelemetry/sdk-trace-node");
+const { ConsoleSpanExporter } = require('@opentelemetry/sdk-trace-base');
+
 const { Resource } = require("@opentelemetry/resources");
 const {
 	SemanticResourceAttributes,
@@ -15,19 +16,22 @@ const {
 	getNodeAutoInstrumentations,
 } = require("@opentelemetry/auto-instrumentations-node");
 const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
-const exporter = new OTLPTraceExporter({});
-
-const provider = new BasicTracerProvider({
+const provider = new NodeTracerProvider({
 	resource: new Resource({
 		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service-gooood",
 	}),
 });
+const exporter = new OTLPTraceExporter({
+	url: "https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app/v1/traces"
+});
+
+
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
 // Uncomment to see spans inside console
-// provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
+provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 provider.register();
 const sdk = new opentelemetry.NodeSDK({
-	traceExporter: new OTLPTraceExporter(),
+	traceExporter: exporter,
 	instrumentations: [getNodeAutoInstrumentations()],
 });
 
