@@ -2,56 +2,56 @@
 require('../tracer')
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
-import { log as Log } from './logger';
+import {log as Log }from './logger';
 const { Firestore } = require('@google-cloud/firestore')
 
 const firestore = new Firestore()
 
 const resolvers = {
-  Query: {
-    user: async (_, args) => {
+    Query: {
+        user:  async (_, args) => {
+         
+           try {
+             // Create a span. A span must be closed.
 
-      try {
-        // Create a span. A span must be closed.
-
-        const sampleDataRef = firestore.collection('sampleData');
+          const sampleDataRef = firestore.collection('sampleData');
 
 
-        const snapshot = await sampleDataRef.where('id', '==', args.id).get();
-
-        if (snapshot.empty) {
-          console.log('No matching documents.');
-          Log.error({
-            message: `No matching documents found for ${args.id}`,
-            id: args.id,
-          });
-          return;
+          const snapshot = await sampleDataRef.where('id', '==', args.id).get();
+         
+            if (snapshot.empty) {
+                console.log('No matching documents.');
+                Log.error({
+                    message: `No matching documents found for ${args.id}`,
+                    id:args.id,
+                  });                  
+                return;
+                }
+            const myuser =  snapshot.docs[0].data();
+           
+            Log.debug({
+                call:'getUserData',
+                message: myuser.age,
+                name: myuser.name
+              });
+            return myuser;
+          } catch (error) {
+            console.error('error getting document', error);
+            Log.error({
+                message: `Error getting documentfor ${args.id}`,
+            })
+             process.exit();
+          }
+          finally{
+            Log.performance({
+                system: 'firestore',
+              });
+          }
         }
-        const myuser = snapshot.docs[0].data();
-
-        Log.debug({
-          call: 'getUserData',
-          message: myuser.age,
-          name: myuser.name
-        });
-        return myuser;
-      } catch (error) {
-        console.error('error getting document', error);
-        Log.error({
-          message: `Error getting documentfor ${args.id}`,
-        })
-        process.exit();
-      }
-      finally {
-        Log.performance({
-          system: 'firestore',
-        });
-      }
-    }
-    ,
-    totalUsers: () => users.length,
-    allUsers: () => users,
-  }
+        ,
+        totalUsers: () => users.length,
+        allUsers: () => users,
+    }  
 }
 
 export default makeExecutableSchema({ typeDefs, resolvers });
