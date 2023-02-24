@@ -1,4 +1,4 @@
-FROM otel/opentelemetry-collector-contrib:0.46.0 AS otelcol
+FROM otel/opentelemetry-collector-contrib:0.72.0 AS otelcol
 
 FROM node:16-alpine
 WORKDIR /app
