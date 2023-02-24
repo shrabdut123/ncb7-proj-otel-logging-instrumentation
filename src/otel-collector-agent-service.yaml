@@ -3,8 +3,8 @@ receivers:
 
   otlp:
     protocols:
+      grpc:
       http:
-        endpoint: "0.0.0.0:8080"
 
 exporters:
  
@@ -14,7 +14,7 @@ exporters:
     sampling_thereafter: 200
 
   otlphttp:
-    endpoint: "https://ncb7-otel-logging-jucwb6gsyq-lz.a.run.app"
+    endpoint: ${JSON_OTEL_COLLECTOR_URL}
     headers:
       "Authorization": "Basic bzExeTRldmVyOm8xMXk0ZXZlcg=="
 
