@@ -14,11 +14,12 @@ const opentelemetry = require("@opentelemetry/sdk-node");
 const {
 	getNodeAutoInstrumentations,
 } = require("@opentelemetry/auto-instrumentations-node");
-const exporter = new CollectorTraceExporter({});
+const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-http");
+const exporter = new OTLPTraceExporter({});
 
 const provider = new BasicTracerProvider({
 	resource: new Resource({
-		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service",
+		[SemanticResourceAttributes.SERVICE_NAME]: "ncb-logging-service-gooood",
 	}),
 });
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
@@ -26,7 +27,7 @@ provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
 // provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 provider.register();
 const sdk = new opentelemetry.NodeSDK({
-	traceExporter: new opentelemetry.tracing.ConsoleSpanExporter(),
+	traceExporter: new OTLPTraceExporter(),
 	instrumentations: [getNodeAutoInstrumentations()],
 });
 
