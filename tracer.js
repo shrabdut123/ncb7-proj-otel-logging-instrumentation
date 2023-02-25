@@ -30,8 +30,6 @@ for (let i = 0; i < 10; i += 1) {
 // Be sure to end the span.
 parentSpan.end();
 
-exporter.shutdown();
-
 function doWork(parent) {
   // Start another span. In this example, the main method already started a
   // span, so that'll be the parent span, and this will be a child span.
