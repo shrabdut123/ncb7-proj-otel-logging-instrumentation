@@ -3,7 +3,10 @@ require('../tracer')
 import { makeExecutableSchema } from 'graphql-tools';
 import typeDefs from './types.graphql';
 import {log as Log }from './logger';
+const opentelemetry = require('@opentelemetry/api');
 const { Firestore } = require('@google-cloud/firestore')
+const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
+
 
 const firestore = new Firestore()
 
@@ -12,10 +15,19 @@ const resolvers = {
         user:  async (_, args) => {
          
            try {
-             // Create a span. A span must be closed.
+           // Create a span. A span must be closed.
+            const serviceSpan = tracer.startSpan('serviceSpan');
+            const ctx = opentelemetry.trace.setSpan(opentelemetry.context.active(), serviceSpan);
+            const span = tracer.startSpan('doWork', undefined, ctx);
+            const sampleDataRef = firestore.collection('sampleData');
+            // Set attributes to the span.
+            span.setAttribute('key', 'value');
 
-          const sampleDataRef = firestore.collection('sampleData');
-
+            // Annotate our span to capture metadata about our operation
+            span.addEvent('inside schema query fns');
+            span.end();
+            // Be sure to end the span.
+            serviceSpan.end();
 
           const snapshot = await sampleDataRef.where('id', '==', args.id).get();
          

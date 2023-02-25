@@ -20,7 +20,6 @@ provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
 // Uncomment to see spans inside console
 //provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
 provider.register();
-provider.register();
 const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
 
 // Create a span. A span must be closed.
