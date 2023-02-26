@@ -9,9 +9,9 @@ const {
 } = require("@opentelemetry/semantic-conventions");
 
 const provider = new BasicTracerProvider({
-  resource: new Resource({
-    [SemanticResourceAttributes.SERVICE_NAME]: 'basic-service',
-  }),
+	resource: new Resource({
+		[SemanticResourceAttributes.SERVICE_NAME]: 'basic-service',
+	}),
 });
 const exporter = new OTLPTraceExporter();
 
@@ -19,7 +19,7 @@ const exporter = new OTLPTraceExporter();
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
 // Uncomment to see spans inside console
 //provider.addSpanProcessor(new SimpleSpanProcessor(new ConsoleSpanExporter()));
-provider.register();
+provider.register();/* 
 const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
 
 // Create a span. A span must be closed.
@@ -48,4 +48,4 @@ function doWork(parent) {
   span.addEvent('invoking doWork');
 
   span.end();
-}
+} */
