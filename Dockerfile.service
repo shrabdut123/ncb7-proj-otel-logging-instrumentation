@@ -1,0 +1,28 @@
+FROM otel/opentelemetry-collector-contrib:0.72.0 AS otelcol
+
+FROM node:16-alpine
+WORKDIR /app
+
+# install requirements
+COPY package*.json ./
+RUN npm install --force
+
+# install open telemetry collector as agent
+COPY --from=otelcol /otelcol-contrib /usr/bin/otelcol-contrib
+RUN chmod +x /usr/bin/otelcol-contrib
+COPY ./src/otel-collector-agent-service.yaml /etc/otel-collector/config.yaml
+COPY . .
+
+COPY ./src/start-appservice.sh .
+RUN chmod +x start-appservice.sh
+
+ARG SFX_INGEST_TOKEN
+ARG SFX_INGEST_TOKEN=$SFX_INGEST_TOKEN
+ARG GCP_PROJECT
+ENV GCP_PROJECT=$GCP_PROJECT
+ARG GCP_USER
+ENV GCP_USER=$GCP_USER
+
+EXPOSE 8080
+# start command
+ENTRYPOINT ["sh", "/app/start-appservice.sh"]

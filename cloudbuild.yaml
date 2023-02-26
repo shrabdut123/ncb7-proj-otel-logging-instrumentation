@@ -6,11 +6,33 @@ steps:
     args: ['install']
     # Build the container image
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', 'gcr.io/$PROJECT_ID/otel:$SHORT_SHA', '.']
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/otel:$SHORT_SHA', '-f', 'Dockerfile.service','.']
+    id: 'build_service'
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/otel-collector:$SHORT_SHA', '-f', 'Dockerfile.collector','.']
+    id: 'build_collector'
     # Push the container image to Container Registry
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', 'gcr.io/$PROJECT_ID/otel:$SHORT_SHA']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/otel-collector:$SHORT_SHA']
     # Deploy container image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'ncb7-otel-logging-collector'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/otel-collector:$SHORT_SHA'
+      - '--region'
+      - 'europe-north1'
+      - '--allow-unauthenticated'
+      - '--update-secrets=SFX_INGEST_TOKEN=SFX_INGEST_TOKEN:latest'
+      - '--update-env-vars'
+      - 'GCP_PROJECT=$PROJECT_ID, XML_OTEL_COLLECTOR_URL=https://otel-collector.itoi.dev'
+      - '--port'
+      - '4318'
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
     entrypoint: gcloud
     args:
@@ -22,7 +44,10 @@ steps:
       - '--region'
       - 'europe-north1'
       - '--allow-unauthenticated'
+      - '--update-env-vars'
+      - 'JSON_OTEL_COLLECTOR_URL=https://ncb7-otel-logging-collector-jucwb6gsyq-lz.a.run.app,GCP_USER=shrabani.dutta1@ingka.ikea.com'
 images:
   - gcr.io/$PROJECT_ID/otel:$SHORT_SHA
+  - gcr.io/$PROJECT_ID/otel-collector:$SHORT_SHA
 options:
   logging: CLOUD_LOGGING_ONLY
