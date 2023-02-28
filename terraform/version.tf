@@ -6,6 +6,6 @@ terraform {
   }
 }
 provider "google" {
-  region  = "europe-north1"
-  zone    = "europe-north1-c"
+  region  = var.region
+  zone    = var.region
 }

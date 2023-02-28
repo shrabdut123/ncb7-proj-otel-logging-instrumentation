@@ -1,6 +1,6 @@
 resource "google_logging_metric" "logging_metric" {
   name   = "my-age/metric"
-  filter = "resource.type=cloud_run_revision AND resource.labels.project_id=ingka-native-ikealabs-dev"
+  filter = "resource.type=cloud_run_revision AND resource.labels.project_id=${var.project}"
   metric_descriptor {
     metric_kind = "DELTA"
     value_type  = "INT64"
