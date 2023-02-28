@@ -17,3 +17,4 @@ const exporter = new OTLPTraceExporter();
 
 
 provider.addSpanProcessor(new SimpleSpanProcessor(exporter));
+provider.register();
