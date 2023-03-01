@@ -7,3 +7,11 @@ variable "cloud_run_service" {
   description = "Cloud Run Sevice Name"
   default = "ncb7-otel-logging"
 }
+variable "region" {
+  description = "GCP region name"
+  default =  "europe-north1"
+}
+variable "zone" {
+  description = "GCP zone name"
+  default =  "europe-north1-c"
+}
