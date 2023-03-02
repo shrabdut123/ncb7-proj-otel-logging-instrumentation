@@ -6,17 +6,17 @@ class Logger {
     this.severity = severity;
     this.logName = logName;
     this.severityLevel = severityLevel;
-      const { projectName } = 'ingka-native-ikealabs-dev';
-      const logging = new Logging({ projectName });
-      this.myLogger = logging.log(logName);
-    
+    const projectName = 'ingka-native-ikealabs-dev';
+    const logging = new Logging({ projectId: projectName });
+    this.myLogger = logging.log(logName);
+
   }
 
   async logMessage(data) {
-            await  this.myLogger.write(this.myLogger.entry({
-                severity: this.severity,
-                resource: { type: 'cloud_run_revision' },
-              }, data));
+    await this.myLogger.write(this.myLogger.entry({
+      severity: this.severity,
+      resource: { type: 'cloud_run_revision' },
+    }, data));
   }
 }
 
@@ -34,8 +34,8 @@ export const log = {
     errorLogger.logMessage.call(errorLogger, errorData);
   },
   debug: (debugInfo) => {
-      debugLogger.logMessage.call(debugLogger, debugInfo);
-    
+    debugLogger.logMessage.call(debugLogger, debugInfo);
+
   },
   trace: (traceInfo) => {
     traceLogger.logMessage.call(traceLogger, traceInfo);
