@@ -37,7 +37,7 @@ resource "google_monitoring_alert_policy" "error_alert_policy_3" {
           }
         comparison= "COMPARISON_GT"
         duration= "0s"
-        filter= "resource.type = \"cloud_run_revision\" AND metric.type = \"run.googleapis.com/request_count\""
+        filter= "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"ncb7-otel-logging\" AND metric.type = \"run.googleapis.com/request_count\""
         threshold_value= 10
         trigger {
           count= 3
@@ -53,7 +53,7 @@ resource "google_monitoring_alert_policy" "error_alert_policy_3" {
           }
         comparison= "COMPARISON_GT"
         duration= "0s"
-        filter= "resource.type = \"cloud_run_revision\" AND metric.type = \"logging.googleapis.com/user/my-error/metric\""
+        filter= "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"ncb7-otel-logging\" AND metric.type = \"logging.googleapis.com/user/my-error/metric\""
         threshold_value=5
         trigger {
           count= 3
