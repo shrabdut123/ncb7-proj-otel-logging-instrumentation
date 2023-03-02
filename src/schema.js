@@ -27,7 +27,7 @@ const resolvers = {
         firebaseSpan.addEvent('fetched value from firestore db');
         firebaseSpan.end();
         const dbquerySpan = tracer.startSpan('dbquerySpan', undefined, ctx);
-        const snapshot = sampleDataRef.where('id', '==', args.id).get();
+        const snapshot = await sampleDataRef.where('id', '==', args.id).get();
         // Annotate our span to capture metadata about our operation
         dbquerySpan.addEvent('queried value from firestore db');
         dbquerySpan.end();
