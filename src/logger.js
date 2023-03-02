@@ -15,8 +15,9 @@ class Logger {
   async logMessage(data) {
     await this.myLogger.write(this.myLogger.entry({
       severity: this.severity,
-      resource: { type: 'cloud_run_revision' },
+      resource: { type: 'cloud_run_revision', labels: { service_name: 'ncb7-otel-logging' } },
     }, data));
+
   }
 }
 

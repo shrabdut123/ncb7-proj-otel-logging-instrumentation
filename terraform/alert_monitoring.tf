@@ -32,8 +32,8 @@ resource "google_monitoring_alert_policy" "error_alert_policy_3" {
       display_name= "Cloud Run Revision - Request Count"
       condition_threshold {
         aggregations {
-            alignment_period= "60s"
-            per_series_aligner= "ALIGN_COUNT"
+            alignment_period= "300s"
+            per_series_aligner= "ALIGN_SUM"
           }
         comparison= "COMPARISON_GT"
         duration= "0s"
@@ -48,13 +48,13 @@ resource "google_monitoring_alert_policy" "error_alert_policy_3" {
       display_name= "Cloud Run Revision - logging/user/my-error/metric"
       condition_threshold{
         aggregations {
-            alignment_period= "60s"
-            per_series_aligner= "ALIGN_COUNT"
+            alignment_period= "300s"
+            per_series_aligner= "ALIGN_SUM"
           }
         comparison= "COMPARISON_GT"
         duration= "0s"
         filter= "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"ncb7-otel-logging\" AND metric.type = \"logging.googleapis.com/user/my-error/metric\""
-        threshold_value=5
+        threshold_value=10
         trigger {
           count= 3
         }
@@ -82,7 +82,7 @@ resource "google_monitoring_alert_policy" "metric_absence_alert" {
         duration= "300s"
         filter= "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"ncb7-otel-logging\" AND metric.type = \"run.googleapis.com/request_count\""
         trigger {
-          count= 1
+          count= 3
         }
       }
     }
